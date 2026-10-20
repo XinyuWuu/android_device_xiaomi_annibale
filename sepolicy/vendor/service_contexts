@@ -29,6 +29,10 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default u:object_r:vendor_hal_finge
 # HypSys
 xiaomi.system.hypsys.common.IHypSysSsi/default u:object_r:hal_hypsys_vendor_service:s0
 xiaomi.system.hypsys.common.IHypSysSsiIntl/default u:object_r:hal_hypsys_vendor_service:s0
+vendor.xiaomi.hardware.misys.common.IMiSysImpl/default u:object_r:hal_hypsys_vendor_service:s0
+vendor.xiaomi.hardware.misys.common.IHypSysIntl/default u:object_r:hal_hypsys_vendor_service:s0
+vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default u:object_r:hal_hypsys_vendor_service:s0
+vendor.xiaomi.hardware.misys.core.IMiSysCore/default u:object_r:hal_misyscore_service:s0
 
 # Media
 android.hardware.media.c2.IComponentStore/xiaomi u:object_r:hal_codec2_service:s0
