@@ -311,6 +311,8 @@ PRODUCT_PACKAGES += \
     LineageApertureOverlay \
     LineageSDKOverlay \
     LineageSettingsOverlay \
+    NetworkStackGoogleResMcc460 \
+    NetworkStackResMcc460 \
     NfcOverlayAnnibale \
     SecureElementResTarget \
     SettingsResCommon \
