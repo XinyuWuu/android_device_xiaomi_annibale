@@ -147,6 +147,15 @@ blob_fixups: blob_fixups_user_type = {
             'xml version'
         ),
 
+    'vendor/etc/libnfc-nxp.conf': blob_fixup()
+        .regex_replace(r'(?m)^DEFAULT_AID_ROUTE=0x01$', 'DEFAULT_ROUTE=0xC0')
+        .regex_replace(r'(?m)^DEFAULT_FELICA_CLT_ROUTE=0x01$', 'DEFAULT_NFCF_ROUTE=0xC0')
+        .regex_replace(r'(?m)^DEFAULT_ISODEP_ROUTE=0x01$', 'DEFAULT_ISODEP_ROUTE=0xC0')
+        .regex_replace(r'(?m)^DEFAULT_SYS_CODE_ROUTE=0x01$', 'DEFAULT_SYS_CODE_ROUTE=0xC0')
+        .regex_replace(r'(?m)^DEFAULT_OFFHOST_ROUTE=0x02$', 'DEFAULT_OFFHOST_ROUTE=0xC0')
+        .regex_replace(r'(?m)^OFFHOST_ROUTE_ESE=\{01\}$', 'OFFHOST_ROUTE_ESE={C0}')
+        .regex_replace(r'(?m)^OFFHOST_ROUTE_UICC=\{02:03\}$', 'OFFHOST_ROUTE_UICC={80:81}'),
+
     'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': blob_fixup()
         .regex_replace(r'service touch-kmsg-init-sh\b[\s\S]*?\n(?=\S|$)', ''),
 
