@@ -169,3 +169,37 @@
 /vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
 /data/vendor/mbnconfig(/.*)? u:object_r:vendor_firmware_data_file:s0
+/odm/lib(64)?/libc\+\+_shared\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/libSNPE\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/libmialgo_ai_vision\.so u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libnova\.so u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libAIHDIcon\.so u:object_r:same_process_hal_file:s0
+
+# odm dsp/AI libraries used by MiuiCamera (as stock: same_process_hal_file for /odm too)
+/odm/data/model/realesr_ai_lite\.minn u:object_r:same_process_hal_file:s0
+/odm/data/model/seg_quantized\.serialized\.8750\.pertensor_512_cls3r\.bin u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libPlatformValidatorShared\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libQnnHtpNetRunExtensions\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libQnnHtpV79Stub\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libQnnHtp\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libQnnSystem\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSEGModel\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSNPE\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHta\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpPrepare\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpV73CalculatorStub\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpV73Stub\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpV79CalculatorStub\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpV79Stub\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libanc_single_bokeh\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libcalculator\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libhta_hexagon_runtime_snpe\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libmiaio_head_seg\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libmialgo_ai_vision\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libmiphone_capture_bokeh\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libopencv_core_se\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libopencv_imgproc_se\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/rfsa/adsp/libCalculator_skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/rfsa/adsp/libSnpeHtpV73Skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/rfsa/adsp/libSnpeHtpV79Skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libQnnHtpV79Skel\.so u:object_r:same_process_hal_file:s0

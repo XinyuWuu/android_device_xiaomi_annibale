@@ -12,3 +12,8 @@ binder_call(hal_camera_default, platform_app_36)
 # MIUI Camera imports watermark/LUT data through the stock MiSys file service.
 allow platform_app_36 hal_hypsys_vendor_service:service_manager find;
 binder_call(platform_app_36, hal_hypsys_vendor)
+
+# MiuiCamera DSP offload (slow motion interpolation, AI models), as stock
+allow platform_app adsprpcd_file:dir r_dir_perms;
+# Android 17: apps targeting SDK 36 (MiuiCamera) run as platform_app_36, a separate type
+allow platform_app_36 adsprpcd_file:dir r_dir_perms;

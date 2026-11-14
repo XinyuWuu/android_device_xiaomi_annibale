@@ -1,0 +1,30 @@
+# Android 17: MiuiCamera targets SDK 36 and runs as platform_app_36, which vendor rules for platform_app
+# do not cover. Same vendor access as stock grants platform_app.
+allow platform_app_36 adsprpcd_file:dir { getattr search };
+allow platform_app_36 hal_aidlbgservice_service:service_manager { find };
+allow platform_app_36 hal_camera_default:binder { call transfer };
+allow platform_app_36 hal_camera_default:fd { use };
+allow platform_app_36 hal_dynamic_camera_service:service_manager { find };
+allow platform_app_36 hal_fingerprint_default:binder { call transfer };
+allow platform_app_36 hal_fingerprint_default:fd { use };
+allow platform_app_36 hal_mediaeventgatherservice_service:service_manager { find };
+allow platform_app_36 hal_quickcamera:binder { call transfer };
+allow platform_app_36 hal_quickcamera:fd { use };
+allow platform_app_36 hal_quickcamera_service:service_manager { find };
+allow platform_app_36 vendor_audio_data_file:dir { add_name search write };
+allow platform_app_36 vendor_audio_data_file:file { append create getattr open read setattr write };
+allow platform_app_36 vendor_audio_prop:file { getattr map open read };
+allow platform_app_36 vendor_camera_p3enable_prop:file { getattr map open read };
+allow platform_app_36 vendor_camera_prop:file { getattr map open read };
+allow platform_app_36 vendor_camera_sensor_prop:file { getattr map open read };
+allow platform_app_36 vendor_camera_xdrversion_prop:file { getattr map open read };
+allow platform_app_36 vendor_display_prop:file { read };
+allow platform_app_36 vendor_displayfeature_prop:file { getattr map open read };
+allow platform_app_36 vendor_fingerprint_data_file_fpdump:file { read };
+allow platform_app_36 vendor_fp_prop:file { getattr map open read };
+allow platform_app_36 vendor_hal_fingerprint_service_xiaomi:service_manager { find };
+allow platform_app_36 vendor_hal_trustedui_qti:binder { transfer };
+allow platform_app_36 vendor_mpctl_prop:file { getattr map open read };
+allow platform_app_36 vendor_panel_info_prop:file { getattr map open read };
+allow platform_app_36 vendor_payment_security_prop:file { getattr map open read };
+allow platform_app_36 vendor_touchfeature_prop:file { getattr map open read };
