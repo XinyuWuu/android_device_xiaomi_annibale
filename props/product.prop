@@ -49,3 +49,6 @@ remote_provisioning.strongbox.rkp_only=true
 # Camera reads this product property to expose Motion Photo.
 # This property cannot be loaded by vendor_init from ODM.
 ro.product.camera.livephoto.support=3
+
+# Google Camera ports (non-privileged) may use the auxiliary cameras (frameworks/av patch)
+ro.camera.system_camera_allowlist=org.codeaurora.snapcam,com.google.android.GoogleCamera,com.google.android.GoogleCameraEng

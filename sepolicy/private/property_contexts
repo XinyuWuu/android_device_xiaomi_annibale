@@ -1,0 +1,3 @@
+
+# Camera apps allowed to see system-only (auxiliary) cameras (frameworks/av patch)
+ro.camera.system_camera_allowlist    u:object_r:camera_config_prop:s0 exact string
