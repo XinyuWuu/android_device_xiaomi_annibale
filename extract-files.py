@@ -54,6 +54,11 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/lib64/libdynamicelvss.so': blob_fixup()
+        .replace_needed(
+            'android.hardware.sensors-V2-ndk.so',
+            'android.hardware.sensors-V3-ndk.so'
+        ),
     'product/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup().call(patch_miui_camera),
     'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
         .replace_needed(
@@ -156,6 +161,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^OFFHOST_ROUTE_ESE=\{01\}$', 'OFFHOST_ROUTE_ESE={C0}')
         .regex_replace(r'(?m)^OFFHOST_ROUTE_UICC=\{02:03\}$', 'OFFHOST_ROUTE_UICC={80:81}'),
 
+    'vendor/etc/init/libxiaomi_qcril.rc': blob_fixup()
+        .regex_replace(r'service xiaomi_modem(_cust)?_sh\b[\s\S]*?\n(?=\S|$)', ''),
     'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': blob_fixup()
         .regex_replace(r'service touch-kmsg-init-sh\b[\s\S]*?\n(?=\S|$)', ''),
 

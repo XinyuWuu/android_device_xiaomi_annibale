@@ -529,6 +529,13 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <hal format="aidl">
+        <name>vendor.xiaomi.hardware.oldcredential</name>
+        <interface>
+            <name>IOldCredentialService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <hal format="hidl">
         <name>vendor.xiaomi.hardware.micharge</name>
         <version>1.0</version>
