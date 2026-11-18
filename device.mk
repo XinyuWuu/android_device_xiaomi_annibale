@@ -217,7 +217,7 @@ TARGET_USES_VULKAN := true
 
 # IFAAService
 PRODUCT_PACKAGES += \
-    IFAAService
+    IFAAServiceAnnibale
 
 # IPACM
 PRODUCT_PACKAGES += \

@@ -1,0 +1,27 @@
+//
+// Copyright (C) 2022-2024 The LineageOS Project
+// Copy of hardware/xiaomi/packages/IFAAService with AIDL mlipay HAL support, so hardware/xiaomi stays unchanged
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "IFAAServiceAnnibale",
+    overrides: ["IFAAService"],
+    srcs: [
+        "src/**/*.kt",
+        "src/**/*.aidl",
+    ],
+    aidl: {
+        local_include_dirs: ["src"],
+    },
+
+    static_libs: [
+        "android.hidl.base-V1.0-java",
+        "vendor.xiaomi.hardware.mlipay-V1.1-java",
+    ],
+
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+}

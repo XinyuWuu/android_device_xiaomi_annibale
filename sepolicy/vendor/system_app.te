@@ -1,1 +1,8 @@
 binder_call(system_app, vendor_hal_displayfeature_xiaomi_default)
+
+# IFAAService (Alipay fingerprint pay) runs as system_app (sharedUserId android.uid.system):
+# it calls the AIDL mlipay HAL and reads the payment/fingerprint capability props it
+# reports to IFAA clients. Stock grants the same to system_app.
+hal_client_domain(system_app, hal_mlipay)
+get_prop(system_app, vendor_fp_prop)
+get_prop(system_app, vendor_payment_security_prop)
