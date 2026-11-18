@@ -153,9 +153,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/display_id_4630947238302509459.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630947238302509459.xml
 
-# Dolby
+# Dolby (product files may choose another Dolby UI package)
+TARGET_DOLBY_PACKAGE ?= DolbyAtmos
 PRODUCT_PACKAGES += \
-    DolbyAtmos
+    $(TARGET_DOLBY_PACKAGE)
 
 # DRM
 PRODUCT_PACKAGES += \
