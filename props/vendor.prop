@@ -265,3 +265,6 @@ ro.config.vc_call_vol_steps=11
 
 # Wi-Fi
 wifi.aware.interface=wifi-aware0
+
+# Charger (off-mode): allow suspend while charging when powered off, as on stock
+ro.charger.enable_suspend=1

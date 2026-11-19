@@ -618,4 +618,7 @@
         <item>/system_ext/lib64/libsurfaceflinger.so</item>
         <item>/vendor/lib64/libsdmextension.so</item>
     </string-array>
+    <!-- charge_enable is a voter node: its read-back never equals the written value,
+         so always write instead of reading the current state first -->
+    <bool name="config_chargingControlToggleSetAlways">true</bool>
 </resources>

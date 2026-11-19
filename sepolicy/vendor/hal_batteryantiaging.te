@@ -1,0 +1,39 @@
+# Xiaomi battery anti-aging HAL (policy ported from stock HyperOS, adapted to this tree's sysfs labels)
+type hal_batteryantiaging_default, domain;
+type hal_batteryantiaging_default_exec, exec_type, file_type, vendor_file_type;
+type hal_batteryantiaging_service, hal_service_type, service_manager_type;
+type batteryantiaging_cfg_file, vendor_file_type, file_type;
+type batteryantiaging_cache_file, file_type, data_file_type;
+vendor_internal_prop(vendor_batteryantiaging_prop)
+
+hal_attribute(batteryantiaging)
+init_daemon_domain(hal_batteryantiaging_default)
+binder_use(hal_batteryantiaging_default)
+hal_server_domain(hal_batteryantiaging_default, hal_batteryantiaging)
+add_service(hal_batteryantiaging_server, hal_batteryantiaging_service)
+binder_call(hal_batteryantiaging_client, hal_batteryantiaging_server)
+
+# config (odm/etc/charger) and state (/data/vendor/batteryantiaging, created by the service)
+r_dir_file(hal_batteryantiaging_default, batteryantiaging_cfg_file)
+allow hal_batteryantiaging_default vendor_data_file:dir create_dir_perms;
+type_transition hal_batteryantiaging_default vendor_data_file:dir batteryantiaging_cache_file "batteryantiaging";
+allow hal_batteryantiaging_default batteryantiaging_cache_file:dir create_dir_perms;
+allow hal_batteryantiaging_default batteryantiaging_cache_file:file create_file_perms;
+set_prop(hal_batteryantiaging_default, vendor_batteryantiaging_prop)
+
+# charger / fuel gauge nodes (smart_fv, smart_batt, cyclecount, soh)
+allow hal_batteryantiaging_default sysfs:dir r_dir_perms;
+allow hal_batteryantiaging_default sysfs:file r_file_perms;
+r_dir_file(hal_batteryantiaging_default, vendor_sysfs_battery_supply)
+allow hal_batteryantiaging_default vendor_sysfs_xm_power:dir r_dir_perms;
+allow hal_batteryantiaging_default vendor_sysfs_xm_power:file rw_file_perms;
+allow hal_batteryantiaging_default vendor_sysfs_xm_power:lnk_file r_file_perms;
+allow hal_batteryantiaging_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_batteryantiaging_default kmsg_device:chr_file w_file_perms;
+
+# OS3.0.307: cloud config in /mnt/vendor/persist/charger (service aborts without access)
+type batteryantiaging_persist_file, file_type, vendor_persist_type;
+allow hal_batteryantiaging_default mnt_vendor_file:dir search;
+allow hal_batteryantiaging_default batteryantiaging_persist_file:dir create_dir_perms;
+allow hal_batteryantiaging_default batteryantiaging_persist_file:file create_file_perms;
+allow hal_batteryantiaging_default vendor_xm_power_device:chr_file rw_file_perms;

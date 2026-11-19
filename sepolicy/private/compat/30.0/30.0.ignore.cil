@@ -9,4 +9,6 @@
     vendor_hal_displayfeature_xiaomi_service
     hal_touchfeature_xiaomi_default
     hal_touchfeature_xiaomi_default_exec
-    hal_touchfeature_xiaomi_service))
+    hal_touchfeature_xiaomi_service
+    parts_perf_prop
+    parts_state_prop))

@@ -169,6 +169,13 @@
 /vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
 /data/vendor/mbnconfig(/.*)? u:object_r:vendor_firmware_data_file:s0
+
+# Battery anti-aging
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.batteryantiaging-service u:object_r:hal_batteryantiaging_default_exec:s0
+/(odm|vendor/odm)/etc/charger(/.*)?                                                u:object_r:batteryantiaging_cfg_file:s0
+/data/vendor/batteryantiaging(/.*)?                                               u:object_r:batteryantiaging_cache_file:s0
+/sys/class/thermal/thermal_message/sconfig u:object_r:sysfs_thermal_sconfig:s0
+/sys/devices/virtual/thermal/thermal_message/sconfig u:object_r:sysfs_thermal_sconfig:s0
 /odm/lib(64)?/libc\+\+_shared\.so u:object_r:same_process_hal_file:s0
 /(vendor|odm)/lib(64)?/libSNPE\.so u:object_r:same_process_hal_file:s0
 /(vendor|odm)/lib(64)?/libmialgo_ai_vision\.so u:object_r:same_process_hal_file:s0
@@ -203,3 +210,4 @@
 /odm/lib(64)?/rfsa/adsp/libSnpeHtpV73Skel\.so u:object_r:same_process_hal_file:s0
 /odm/lib(64)?/rfsa/adsp/libSnpeHtpV79Skel\.so u:object_r:same_process_hal_file:s0
 /odm/lib/rfsa/adsp/libQnnHtpV79Skel\.so u:object_r:same_process_hal_file:s0
+/mnt/vendor/persist/charger(/.*)?      u:object_r:batteryantiaging_persist_file:s0

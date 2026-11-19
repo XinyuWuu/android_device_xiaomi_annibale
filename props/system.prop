@@ -28,3 +28,7 @@ telephony.lteOnCdmaDevice=1
 
 # WFD
 persist.debug.wfd.enable=1
+
+# ART: dex2oat threads as on stock HyperOS (faster installs/updates)
+dalvik.vm.boot-dex2oat-threads=6
+dalvik.vm.dex2oat-threads=6

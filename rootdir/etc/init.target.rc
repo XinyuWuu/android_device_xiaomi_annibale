@@ -485,6 +485,8 @@ on boot
 
     #MIUI ADD:Thermal_NodeReq
     chown system system /sys/class/thermal/thermal_message/sconfig
+    chown system system /sys/class/xm_power/charger/smart_charge/smart_chg
+    chmod 0660 /sys/class/xm_power/charger/smart_charge/smart_chg
     chown system system /sys/class/thermal/thermal_message/balance_mode
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/torch_real_level
     chown cameraserver cameraserver /sys/class/thermal/thermal_message/flash_state
@@ -716,8 +718,8 @@ service ufs_ffu_service /vendor/bin/sh /vendor/bin/ufs_ffu.sh
 on property:sys.boot_completed=1
     start ufs_ffu_service
 
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 19
+    # mi_thermald profile (sconfig): applied by the power HAL on this same edge (0 = stock Balanced, 50 = performance
+    # mode, 19 = game); no init write here, it would race the HAL.
 
 #for cts-on-gsi test
 on boot && property:ro.product.system.manufacturer=Android
@@ -802,3 +804,5 @@ service vendor.audio-hal-aidl /vendor/bin/hw/audiohalservice.qti
     writepid /dev/cpuset/foreground/tasks /dev/stune/foreground/tasks
     socket audio_us_socket_0 seqpacket 0666 system system
     onrestart restart audioserver
+
+# Performance mode (persist.sys.parts.perf_mode) is applied by the power HAL (single sconfig applier).

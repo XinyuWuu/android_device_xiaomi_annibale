@@ -1,3 +1,15 @@
 
 # Camera apps allowed to see system-only (auxiliary) cameras (frameworks/av patch)
 ro.camera.system_camera_allowlist    u:object_r:camera_config_prop:s0 exact string
+
+# Performance mode switch (XiaomiParts)
+persist.sys.parts.perf_mode    u:object_r:parts_perf_prop:s0 exact bool
+persist.sys.parts.game_bypass    u:object_r:parts_perf_prop:s0 exact bool
+sys.parts.chg_pause    u:object_r:parts_perf_prop:s0 exact bool
+sys.parts.cool_now    u:object_r:parts_perf_prop:s0 exact bool
+persist.sys.parts.cool_game    u:object_r:parts_perf_prop:s0 exact bool
+persist.sys.parts.cool_en    u:object_r:parts_perf_prop:s0 exact bool
+persist.sys.parts.cool_cfg    u:object_r:parts_perf_prop:s0 exact string
+# status published by the power HAL (charging features), read by DeviceControl and init
+sys.parts.bypass_state    u:object_r:parts_state_prop:s0 exact string
+sys.parts.cool_state    u:object_r:parts_state_prop:s0 exact string

@@ -44,6 +44,18 @@ sched_rt_period_ms=`expr $sched_rt_runtime_ms + 100`
 sched_rt_period_us=`expr $sched_rt_period_ms \* 1000`
 echo $sched_rt_period_us > /proc/sys/kernel/sched_rt_period_us
 echo 880000 > /proc/sys/kernel/sched_rt_runtime_us
+#Configure cgroup parameters:
+project=`getprop ro.product.device`
+case "$project" in
+    "dada"|"bixi"|"haotian")
+    echo 4196 > /dev/cpuctl/foreground/cpu.shares
+    echo 768 > /dev/cpuctl/background/cpu.shares
+    ;;
+    "xuanyuan")
+    echo 4096 > /dev/cpuctl/foreground/cpu.shares
+    echo 512 > /dev/cpuctl/background/cpu.shares
+    ;;
+esac
 
 if [ -d /proc/sys/walt ]; then
 	# configure maximum frequency when CPUs are partially halted
@@ -75,8 +87,6 @@ if [ -d /proc/sys/walt ]; then
 
 	echo 1 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 	echo 1 > /sys/devices/system/cpu/cpu6/core_ctl/enable
-	#Disable big task rotation
-	echo 0 > /proc/sys/walt/sched_walt_rotate_big_tasks
 
 	# Configure Single Boost Thread
 	echo 0 > /proc/sys/walt/sched_sbt_delay_windows
@@ -89,6 +99,7 @@ if [ -d /proc/sys/walt ]; then
 	# By setting group upmigrate/downmigrate to 0, colocation is disabled.
 	echo 0 > /proc/sys/walt/sched_group_downmigrate
 	echo 0 > /proc/sys/walt/sched_group_upmigrate
+	echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 	echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 	echo 8500000 1000000 1000000 1000000 1000000 1000000 2000000 2000000 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_ns
 	echo 255 > /proc/sys/walt/sched_coloc_busy_hysteresis_enable_cpus
@@ -274,3 +285,7 @@ case "$console_config" in
 esac
 
 setprop vendor.post_boot.parsed 1
+
+# annibale (ours): stock init.qti.kernel.sh sets page-cluster 0 for this device, but it ends up at the kernel
+# default 3 on our build; zram swap-in readahead is wasted work -> set it again at the end of post_boot.
+echo 0 > /proc/sys/vm/page-cluster

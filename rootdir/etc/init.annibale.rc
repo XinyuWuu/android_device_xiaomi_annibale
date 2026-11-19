@@ -33,3 +33,7 @@ on post-fs-data
     mkdir /data/vendor/fpdump/qfs4008 0777 system system
     mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
     mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
+
+# Same as HyperOS (miui-services via micharge): mark a normal power-off for the charger firmware
+on shutdown
+    write /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode 1

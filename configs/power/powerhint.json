@@ -35,9 +35,10 @@
             "Path": "/proc/sys/walt/sched_boost",
             "Values": [
                 "1",
-                "2"
+                "2",
+                "0"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -66,9 +67,10 @@
             "Values": [
                 "1",
                 "3",
-                "6"
+                "6",
+                "4"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
@@ -116,9 +118,10 @@
             "Path": "/sys/devices/system/cpu/cpu6/core_ctl/min_cpus",
             "Values": [
                 "1",
-                "2"
+                "2",
+                "0"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -145,7 +148,8 @@
             "Values": [
                 "0:9999999 1:9999999 2:9999999 3:9999999 4:9999999 5:9999999 6:9999999 7:9999999",
                 "0:2745600 1:2745600 2:2745600 3:2745600 4:2745600 5:2745600 6:4089600 7:4089600",
-                "0:3072000 1:3072000 2:3072000 3:3072000 4:3072000 5:3072000 6:3513600 7:3513600"
+                "0:3072000 1:3072000 2:3072000 3:3072000 4:3072000 5:3072000 6:3513600 7:3513600",
+                "0:2400000 1:2400000 2:2400000 3:2400000 4:2400000 5:2400000 6:2649600 7:2649600"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -165,9 +169,10 @@
             "Name": "sysDevicesSystemCpuBusDcvsLlcc240b7400QcomBwmonLlccPrimeMaxFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc-prime/max_freq",
             "Values": [
-                "1211000"
+                "1211000",
+                "806000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
@@ -195,9 +200,10 @@
             "Path": "/sys/devices/system/cpu/cpu0/core_ctl/not_preferred",
             "Values": [
                 "0 0 0 0 0 0",
-                "7"
+                "7",
+                "0 0 1 1 0 0"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -226,9 +232,10 @@
             "Values": [
                 "50",
                 "16",
-                "33"
+                "33",
+                "4"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
@@ -237,27 +244,30 @@
             "Values": [
                 "16",
                 "180",
-                "200"
+                "200",
+                "80"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc240b7400QcomBwmonLlccPrimeHystLength",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc-prime/hyst_length",
             "Values": [
-                "0"
+                "0",
+                "5"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc240b7400QcomBwmonLlccPrimeHistMemory",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc-prime/hist_memory",
             "Values": [
-                "0"
+                "0",
+                "20"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
@@ -277,7 +287,7 @@
                 "0",
                 "99"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
@@ -304,9 +314,10 @@
             "Name": "sysDevicesSystemCpuCpu0CpufreqWaltPl",
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/walt/pl",
             "Values": [
-                "0"
+                "0",
+                "1"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
@@ -314,9 +325,10 @@
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/walt/hispeed_freq",
             "Values": [
                 "0",
-                "556"
+                "556",
+                "1344000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -343,7 +355,8 @@
             "Path": "/sys/class/kgsl/kgsl-3d0/max_pwrlevel",
             "Values": [
                 "0",
-                "4"
+                "4",
+                "5"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -352,26 +365,28 @@
             "Name": "sysDevicesSystemCpuBusDcvsDdrBoostFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/boost_freq",
             "Values": [
-                "4761000"
+                "4761000",
+                "547000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlccBoostFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/boost_freq",
             "Values": [
-                "1211000"
+                "1211000",
+                "350000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "devCpusetSystemBackgroundCpus",
             "Path": "/dev/cpuset/system-background/cpus",
             "Values": [
-                "0",
-                "7"
+                "0-3",
+                "0-2"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -380,8 +395,8 @@
             "Name": "devCpusetTopAppCpus",
             "Path": "/dev/cpuset/top-app/cpus",
             "Values": [
-                "0",
-                "248"
+                "0-7",
+                "3-7"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -775,14 +790,26 @@
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "devCpusetSystemBackgroundCpus",
-            "Value": "7",
+            "Value": "0-2",
             "Duration": 1000
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "devCpusetTopAppCpus",
-            "Value": "248",
+            "Value": "3-7",
             "Duration": 1000
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "sysKernelMsmPerformanceParametersCpuMaxFreq",
+            "Value": "0:2400000 1:2400000 2:2400000 3:2400000 4:2400000 5:2400000 6:2649600 7:2649600",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "sysClassKgslKgsl3d0MaxPwrlevel",
+            "Value": "5",
+            "Duration": 0
         }
     ]
 }

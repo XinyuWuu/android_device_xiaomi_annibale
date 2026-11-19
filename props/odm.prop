@@ -296,3 +296,6 @@ ro.odm.mm.vibrator.lowPowerMode=true
 ro.odm.mm.vibrator.resonant_frequency=170
 ro.odm.mm.vibrator.slide_effect_protect_time=35
 ro.odm.mm.vibrator.sys_path=/sys/class/qcom-haptics
+
+# Display: HDR calibration, as on stock (read by displayfeature.default.so)
+ro.vendor.display.hdr_calibration.enable=1

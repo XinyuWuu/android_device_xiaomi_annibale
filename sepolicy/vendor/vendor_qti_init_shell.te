@@ -1,0 +1,3 @@
+
+# post_boot sets vm.page-cluster (stock rule: vendor_qti_init_shell proc_page_cluster write)
+allow vendor_qti_init_shell proc_page_cluster:file w_file_perms;

@@ -5,3 +5,24 @@ allow hal_power_default touchfeature_device:chr_file rw_file_perms;
 allow hal_power_default touchfeature_device:file { getattr map read };
 allow hal_power_default vendor_sysfs_msm_perf:file rw_file_perms;
 allow hal_power_default vendor_sysfs_ufs:file rw_file_perms;
+
+# Switch mi_thermald profiles on Mode::GAME
+allow hal_power_default sysfs_thermal_sconfig:file rw_file_perms;
+
+get_prop(hal_power_default, parts_perf_prop)
+
+# Bypass charging in games (smart_chg)
+r_dir_file(hal_power_default, vendor_sysfs_xm_power)
+allow hal_power_default vendor_sysfs_xm_power:file w_file_perms;
+
+# On the OS4 vendor smart_charge (smart_chg) is labelled vendor_sysfs_qcom_battery (like charge_enable)
+allow hal_power_default vendor_sysfs_qcom_battery:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_qcom_battery:file rw_file_perms;
+
+# smart_chg/sconfig applier: plug state (battery status) and power_supply uevents
+r_dir_file(hal_power_default, vendor_sysfs_battery_supply)
+allow hal_power_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+get_prop(hal_power_default, boot_status_prop)
+
+# charging features status (sys.parts.bypass_state / cool_state)
+set_prop(hal_power_default, parts_state_prop)
