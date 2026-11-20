@@ -1,0 +1,21 @@
+# OZO audio notify HAL (vendor.ozoaudio.notify@1.0-service), from stock HyperOS vendor policy
+type hal_ozonotify_default, domain;
+hal_server_domain(hal_ozonotify_default, hal_ozonotify)
+type hal_ozonotify_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_ozonotify_default)
+
+type hal_ozonotify_service, hal_service_type, service_manager_type;
+type hal_ozonotify_hwservice, hwservice_manager_type;
+add_service(hal_ozonotify_server, hal_ozonotify_service)
+binder_use(hal_ozonotify_server)
+allow hal_ozonotify_server hal_ozonotify_hwservice:hwservice_manager { add find };
+allow hal_ozonotify_client hal_ozonotify_service:service_manager find;
+allow hal_ozonotify_client hal_ozonotify_hwservice:hwservice_manager find;
+binder_call(hal_ozonotify_client, hal_ozonotify_server)
+binder_call(hal_ozonotify_server, hal_ozonotify_client)
+get_prop(hal_ozonotify_server, vendor_audio_prop)
+
+# clients: audio HAL (effect library libozoaidl), audioserver, platform apps (MiuiCamera, Recorder)
+hal_client_domain(hal_audio_default, hal_ozonotify)
+hal_client_domain(audioserver, hal_ozonotify)
+hal_client_domain(platform_app, hal_ozonotify)

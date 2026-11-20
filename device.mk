@@ -383,6 +383,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.renderscript@1.0-impl
 
+# OZO audio (libozoaidl dependency)
+PRODUCT_PACKAGES += \
+    android.media.audio.common.types-V6-ndk.vendor
+
 # Parts
 PRODUCT_PACKAGES += \
     XiaomiParts

@@ -212,3 +212,5 @@
 /odm/lib(64)?/rfsa/adsp/libSnpeHtpV79Skel\.so u:object_r:same_process_hal_file:s0
 /odm/lib/rfsa/adsp/libQnnHtpV79Skel\.so u:object_r:same_process_hal_file:s0
 /mnt/vendor/persist/charger(/.*)?      u:object_r:batteryantiaging_persist_file:s0
+
+/vendor/bin/hw/vendor\.ozoaudio\.notify@1\.0-service    u:object_r:hal_ozonotify_default_exec:s0

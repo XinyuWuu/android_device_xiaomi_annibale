@@ -50,3 +50,6 @@ hal_attribute(slaaidlservice)
 attribute hal_touchfeature_xiaomi;
 attribute hal_touchfeature_xiaomi_client;
 attribute hal_touchfeature_xiaomi_server;
+
+# OZO audio notify HAL (stock HyperOS)
+hal_attribute(ozonotify)

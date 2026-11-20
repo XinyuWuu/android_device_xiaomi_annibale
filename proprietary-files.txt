@@ -109,8 +109,10 @@ vendor/etc/ambient_para.conf
 
 # Audio
 odm/etc/audio/hrtf5c.bin
+odm/etc/audio/mis_gameop_configs.bin
 odm/etc/audio/mis_head.bin
 odm/etc/audio/mis_head_spatial.bin
+odm/etc/audio/mis_powerop_configs.bin
 odm/etc/audio/mis_spk.bin
 odm/etc/audio/mis_spk_spatial.bin
 odm/etc/audio/misound_karaoke_res.bin
@@ -4108,3 +4110,14 @@ vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc|c14195922f1dda68a9e
 vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so|641d1b765b6d8c2103d53a705bc7dbed2a1ed269
 vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|393176f11ad0458d589a8bf7c45c6767455ce386
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so|c29bd353cb9e786831530c3de0b3bf0f83d1a5da
+# Audio - OZO noise/wind suppression for recording (from stock CN OS4.0.6)
+vendor/bin/hw/vendor.ozoaudio.notify@1.0-service
+vendor/etc/init/ozonotify-1.0-service.rc
+vendor/etc/vintf/manifest/ozonotify-1.0.xml
+vendor/lib64/com.android.ozoaudio.notify-V1-ndk.so
+vendor/lib64/libav_ozoencoder.so
+vendor/lib64/libozoaudio.so
+vendor/lib64/libozoaudioutils.so
+vendor/lib64/libozocapability.so
+vendor/lib64/libozotensorflowlite_c.so
+vendor/lib64/soundfx/libozoaidl.so;DISABLE_CHECKELF;DISABLE_DEPS

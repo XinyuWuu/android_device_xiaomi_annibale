@@ -297,5 +297,14 @@ ro.odm.mm.vibrator.resonant_frequency=170
 ro.odm.mm.vibrator.slide_effect_protect_time=35
 ro.odm.mm.vibrator.sys_path=/sys/class/qcom-haptics
 
+# Audio (from stock HyperOS, read by libaudiocorehal.qti)
+# Uplink noise suppression in voice calls
+persist.vendor.audio.call.tx.ns=true
+# Pin Douyin audio threads to efficient cores (power save while playing)
+vendor.audio.only.douyin.powersave.support=1
+vendor.audio.cpu.sched.douyin=31
+vendor.audio.cpu.sched.douyin.cpus=8
+vendor.audio.cpu.sched.douyin.cpuset.hso=63
+
 # Display: HDR calibration, as on stock (read by displayfeature.default.so)
 ro.vendor.display.hdr_calibration.enable=1
