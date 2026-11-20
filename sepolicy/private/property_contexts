@@ -1,6 +1,9 @@
 
 # Camera apps allowed to see system-only (auxiliary) cameras (frameworks/av patch)
 ro.camera.system_camera_allowlist    u:object_r:camera_config_prop:s0 exact string
+ro.product.marketname u:object_r:build_prop:s0 exact string
+ro.product.odm.marketname u:object_r:build_prop:s0 exact string
+ro.product.mod_device u:object_r:build_prop:s0 exact string
 
 # Performance mode switch (XiaomiParts)
 persist.sys.parts.perf_mode    u:object_r:parts_perf_prop:s0 exact bool

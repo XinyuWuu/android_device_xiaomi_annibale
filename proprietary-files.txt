@@ -2524,6 +2524,15 @@ vendor/lib64/vendor.display.color@1.7.so
 vendor/lib64/vendor.display.postproc@1.0.so
 
 # Display Calibration
+odm/etc/display/B_Com_Gary_Gain.csv
+odm/etc/display/B_Com_Gary_Gain_mdss_dsi_p11_42_02_0b_dsc_cmd.csv
+odm/etc/display/B_Com_Gary_Gain_mdss_dsi_p11_42_0d_0a_dsc_cmd.csv
+odm/etc/display/G_Com_Gary_Gain.csv
+odm/etc/display/G_Com_Gary_Gain_mdss_dsi_p11_42_02_0b_dsc_cmd.csv
+odm/etc/display/G_Com_Gary_Gain_mdss_dsi_p11_42_0d_0a_dsc_cmd.csv
+odm/etc/display/R_Com_Gary_Gain.csv
+odm/etc/display/R_Com_Gary_Gain_mdss_dsi_p11_42_02_0b_dsc_cmd.csv
+odm/etc/display/R_Com_Gary_Gain_mdss_dsi_p11_42_0d_0a_dsc_cmd.csv
 odm/etc/display/qdcm_calib_data_xiaomi_p11_42_02_0b_cmd_mode_dsc_dsi_panel.json
 odm/etc/display/qdcm_calib_data_xiaomi_p11_42_0d_0a_cmd_mode_dsc_dsi_panel.json
 odm/etc/mdss_dsi_p11_42_02_0b_dsc_cmd_mi.xml

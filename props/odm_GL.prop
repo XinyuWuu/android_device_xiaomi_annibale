@@ -1,5 +1,5 @@
 bluetooth.device.default_name=POCO F8 Pro
-ro.product.odm.brand=POCO F8 Pro
+ro.product.odm.brand=POCO
 ro.product.odm.model=2510DPC44G
 ro.product.odm.name=annibale_global
 vendor.usb.product_string=POCO F8 Pro

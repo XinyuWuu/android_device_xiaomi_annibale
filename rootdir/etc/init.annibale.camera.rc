@@ -17,3 +17,14 @@ service cameraserver /system/bin/cameraserver
 
 on property:sys.boot_completed=1
     start cameraserver
+
+# Market name per hardware region, as on stock (CN has no mod_device). Here on system_ext:
+# vendor_init may not set build_prop.
+on early-init && property:ro.boot.hwc=CN
+    setprop ro.product.marketname "REDMI K90"
+    setprop ro.product.odm.marketname "REDMI K90"
+
+on early-init && property:ro.boot.hwc=GLOBAL
+    setprop ro.product.marketname "POCO F8 Pro"
+    setprop ro.product.odm.marketname "POCO F8 Pro"
+    setprop ro.product.mod_device annibale_global
