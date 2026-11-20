@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <carrier_config_list>
     <carrier_config>
+        <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">
+            <item value="-110" />
+            <item value="-100" />
+            <item value="-90" />
+            <item value="-80" />
+        </int-array>
         <boolean name="apn_expand_bool" value="true" />
         <boolean name="world_phone_bool" value="true" />
         <boolean name="allow_adding_apns_bool" value="true" />
@@ -1516,6 +1522,9 @@
         <boolean name="vonr_enabled_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="00">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
             <item value="-120" />
@@ -1566,7 +1575,6 @@
         <boolean name="identify_high_definition_calls_in_call_log_bool" value="true" />
         <boolean name="ignore_reset_ut_capability_bool" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <string name="carrier_name_string">China Mobile</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="allow_add_call_during_video_call" value="true" />
         <boolean name="allow_hold_video_call_bool" value="true" />
@@ -1580,9 +1588,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -1594,6 +1599,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="01">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国联通</string>
         <int name="eutran_rsrp_hysteresis_db_int" value="1" />
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
@@ -1620,8 +1628,6 @@
         <boolean name="ignore_data_enabled_changed_for_video_calls" value="true" />
         <boolean name="config_hide_vt_callforward_option" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <boolean name="carrier_name_override_bool" value="true" />
-        <string name="carrier_name_string">China Unicom</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="config_update_volte_icon" value="true" />
         <boolean name="check_mobile_data_for_cf" value="true" />
@@ -1634,9 +1640,6 @@
         <boolean name="allow_hold_video_call_bool" value="false" />
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -1645,6 +1648,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="02">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
             <item value="-120" />
@@ -1695,7 +1701,6 @@
         <boolean name="identify_high_definition_calls_in_call_log_bool" value="true" />
         <boolean name="ignore_reset_ut_capability_bool" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <string name="carrier_name_string">China Mobile</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="allow_add_call_during_video_call" value="true" />
         <boolean name="allow_hold_video_call_bool" value="true" />
@@ -1709,9 +1714,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -1723,9 +1725,12 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="03">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国电信</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
-        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
         <boolean name="check_mobile_data_for_cf" value="true" />
         <boolean name="disable_supplementary_services_in_airplane_mode_bool" value="true" />
         <boolean name="ascii_7_bit_support_for_long_message" value="true" />
@@ -1754,14 +1759,11 @@
         <boolean name="vilte_data_is_metered_bool" value="false" />
         <boolean name="config_enable_video_crbt" value="true" />
         <boolean name="config_disable_clir_over_ut" value="true" />
-        <boolean name="call_barring_visibility_bool" value="false" />
+        <boolean name="call_barring_visibility_bool" value="true" />
         <boolean name="support_swap_after_merge_bool" value="false" />
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
-        <boolean name="disable_filter_out_conference_host" value="true" />
+        <boolean name="disable_filter_out_conference_host" value="false" />
         <boolean name="support_video_conference_call_bool" value="false" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
@@ -1772,8 +1774,22 @@
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <string-array name="ims_reasoninfo_mapping_string_array" num="3">
+            <item value="1014|decline|510" />
+            <item value="1014|user term the call|510" />
+            <item value="1014|call rejected by user|510" />
+        </string-array>
+        <int-array name="lte_rsrp_thresholds_int_array" num="4">
+            <item value="-110" />
+            <item value="-100" />
+            <item value="-90" />
+            <item value="-80" />
+        </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="04">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
@@ -1817,7 +1833,6 @@
         <boolean name="identify_high_definition_calls_in_call_log_bool" value="true" />
         <boolean name="ignore_reset_ut_capability_bool" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <string name="carrier_name_string">China Mobile</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="allow_add_call_during_video_call" value="true" />
         <boolean name="allow_hold_video_call_bool" value="true" />
@@ -1831,9 +1846,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -1844,9 +1856,12 @@
         <boolean name="vonr_setting_visibility_bool" value="false" />
     </carrier_config>
     <carrier_config mcc="460" mnc="05">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国电信</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
-        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
         <boolean name="allow_emergency_numbers_in_call_log_bool" value="true" />
         <map name="apn_default_values_strings_array">
             <string name="protocol">IPV4V6</string>
@@ -1861,7 +1876,7 @@
         <boolean name="config_disable_clir_over_ut" value="true" />
         <boolean name="support_swap_after_merge_bool" value="false" />
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
-        <boolean name="disable_filter_out_conference_host" value="true" />
+        <boolean name="disable_filter_out_conference_host" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <boolean name="support_video_conference_call_bool" value="false" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
@@ -1872,8 +1887,23 @@
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="call_barring_visibility_bool" value="true" />
+        <string-array name="ims_reasoninfo_mapping_string_array" num="3">
+            <item value="1014|decline|510" />
+            <item value="1014|user term the call|510" />
+            <item value="1014|call rejected by user|510" />
+        </string-array>
+        <int-array name="lte_rsrp_thresholds_int_array" num="4">
+            <item value="-110" />
+            <item value="-100" />
+            <item value="-90" />
+            <item value="-80" />
+        </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="06">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国联通</string>
         <int name="eutran_rsrp_hysteresis_db_int" value="1" />
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
@@ -1896,8 +1926,6 @@
         <boolean name="ignore_data_enabled_changed_for_video_calls" value="true" />
         <boolean name="config_hide_vt_callforward_option" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <boolean name="carrier_name_override_bool" value="true" />
-        <string name="carrier_name_string">China Unicom</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="config_update_volte_icon" value="true" />
         <boolean name="check_mobile_data_for_cf" value="true" />
@@ -1918,6 +1946,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="07">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
             <item value="-120" />
@@ -1981,9 +2012,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -1995,6 +2023,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="08">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
             <item value="-120" />
@@ -2057,9 +2088,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -2071,6 +2099,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="09">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国联通</string>
         <int name="eutran_rsrp_hysteresis_db_int" value="1" />
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
@@ -2092,8 +2123,6 @@
         <boolean name="ignore_data_enabled_changed_for_video_calls" value="true" />
         <boolean name="config_hide_vt_callforward_option" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <boolean name="carrier_name_override_bool" value="true" />
-        <string name="carrier_name_string">China Unicom</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="config_update_volte_icon" value="true" />
         <boolean name="check_mobile_data_for_cf" value="true" />
@@ -2106,9 +2135,6 @@
         <boolean name="allow_hold_video_call_bool" value="false" />
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -2117,6 +2143,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="10">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国联通</string>
         <boolean name="allow_emergency_numbers_in_call_log_bool" value="true" />
         <boolean name="config_hide_vt_callforward_option" value="true" />
         <boolean name="show_4g_for_lte_data_icon_bool" value="true" />
@@ -2126,9 +2155,12 @@
         </map>
     </carrier_config>
     <carrier_config mcc="460" mnc="11">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国电信</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
-        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
         <boolean name="check_mobile_data_for_cf" value="true" />
         <boolean name="disable_supplementary_services_in_airplane_mode_bool" value="true" />
         <boolean name="ascii_7_bit_support_for_long_message" value="true" />
@@ -2157,14 +2189,11 @@
         <boolean name="vilte_data_is_metered_bool" value="false" />
         <boolean name="config_enable_video_crbt" value="true" />
         <boolean name="config_disable_clir_over_ut" value="true" />
-        <boolean name="call_barring_visibility_bool" value="false" />
+        <boolean name="call_barring_visibility_bool" value="true" />
         <boolean name="support_swap_after_merge_bool" value="false" />
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
-        <boolean name="disable_filter_out_conference_host" value="true" />
+        <boolean name="disable_filter_out_conference_host" value="false" />
         <boolean name="support_video_conference_call_bool" value="false" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
@@ -2175,8 +2204,22 @@
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <string-array name="ims_reasoninfo_mapping_string_array" num="3">
+            <item value="1014|decline|510" />
+            <item value="1014|user term the call|510" />
+            <item value="1014|call rejected by user|510" />
+        </string-array>
+        <int-array name="lte_rsrp_thresholds_int_array" num="4">
+            <item value="-110" />
+            <item value="-100" />
+            <item value="-90" />
+            <item value="-80" />
+        </int-array>
     </carrier_config>
     <carrier_config mcc="460" mnc="12">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国电信</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
@@ -2216,6 +2259,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="13">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国移动</string>
         <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
         <int-array name="lte_rsrp_thresholds_int_array" num="4">
             <item value="-120" />
@@ -2266,7 +2312,6 @@
         <boolean name="identify_high_definition_calls_in_call_log_bool" value="true" />
         <boolean name="ignore_reset_ut_capability_bool" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <string name="carrier_name_string">China Mobile</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="allow_add_call_during_video_call" value="true" />
         <boolean name="allow_hold_video_call_bool" value="true" />
@@ -2280,9 +2325,6 @@
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="carrier_data_channel_supported_bool" value="true" />
@@ -2294,6 +2336,9 @@
         <boolean name="always_send_plmn_name_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="15">
+        <!-- Mainland operator brand names stay Chinese in every locale. -->
+        <boolean name="carrier_name_override_bool" value="true" />
+        <string name="carrier_name_string">中国广电</string>
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
@@ -2337,7 +2382,6 @@
         <boolean name="identify_high_definition_calls_in_call_log_bool" value="true" />
         <boolean name="ignore_reset_ut_capability_bool" value="true" />
         <boolean name="carrier_parse_number_on_forward_call_bool" value="true" />
-        <string name="carrier_name_string">China Broadcasting</string>
         <boolean name="support_video_conference_call_bool" value="false" />
         <boolean name="allow_add_call_during_video_call" value="false" />
         <boolean name="allow_hold_video_call_bool" value="false" />
@@ -2347,9 +2391,6 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
-        <int-array name="carrier_nr_availabilities_int_array" num="1">
-            <item value="1" />
-        </int-array>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
         <boolean name="vonr_enabled_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false" />

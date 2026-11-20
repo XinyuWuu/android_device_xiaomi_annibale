@@ -115,4 +115,7 @@
 
     <!-- Indicates whether the network-centric QoS policy feature is enabled. -->
     <bool name="config_wifiNetworkCentricQosPolicyFeatureEnabled">true</bool>
+
+    <!-- Disable firmware roaming while the device is idle to save power -->
+    <bool translatable="false" name="config_wifiDisableFirmwareRoamingInIdleMode">true</bool>
 </resources>

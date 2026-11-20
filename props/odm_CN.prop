@@ -3,3 +3,6 @@ ro.product.odm.brand=Redmi
 ro.product.odm.model=2510DRK44C
 ro.product.odm.name=annibale
 vendor.usb.product_string=Redmi K90
+
+# Radio region for libxiaomi_qcril / modem cust (stock: cn)
+ro.vendor.radio.build_region=cn

@@ -1,0 +1,10 @@
+# Xiaomi mbnota: unpacks carrier MBN updates into /data/vendor/mbnconfig (policy as in stock HyperOS)
+type vendor_mbnota, domain;
+type vendor_mbnota_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_mbnota)
+
+allow vendor_mbnota vendor_firmware_data_file:dir create_dir_perms;
+allow vendor_mbnota vendor_firmware_data_file:file create_file_perms;
+
+set_prop(vendor_mbnota, vendor_radio_prop)

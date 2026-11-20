@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Stock HyperOS values: keep the cellular data network down while Wi-Fi is
+         connected, and do not turn Wi-Fi on automatically near saved networks. Only applies to a new settings
+         database (first boot after a wipe). -->
+    <bool name="def_mobile_data_always_on">false</bool>
+    <bool name="def_wifi_wakeup_enabled">false</bool>
+</resources>

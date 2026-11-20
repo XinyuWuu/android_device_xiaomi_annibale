@@ -1,5 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Mainland China (mcc 460): Google probes are blocked. Use Xiaomi's own probe (what stock HyperOS
+     uses) first, then Google China and Qualcomm China. -->
 <resources>
-    <string name="config_captive_portal_http_url">http://one.lenovo.com/generate_204</string>
-    <string name="config_captive_portal_https_url">https://one.lenovo.com/generate_204</string>
+    <string name="config_captive_portal_http_url" translatable="false">http://connect.rom.miui.com/generate_204</string>
+    <string name="config_captive_portal_https_url" translatable="false">https://connect.rom.miui.com/generate_204</string>
 </resources>

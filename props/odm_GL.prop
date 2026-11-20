@@ -3,3 +3,6 @@ ro.product.odm.brand=POCO
 ro.product.odm.model=2510DPC44G
 ro.product.odm.name=annibale_global
 vendor.usb.product_string=POCO F8 Pro
+
+# Radio region for libxiaomi_qcril / modem cust (stock: global)
+ro.vendor.radio.build_region=global
