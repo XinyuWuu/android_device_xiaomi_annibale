@@ -314,7 +314,6 @@ PRODUCT_PACKAGES += \
     FrameworksResCommon \
     FrameworksResOverlayEsim \
     FrameworksResTarget \
-    LineageApertureOverlay \
     LineageSDKOverlay \
     LineageSettingsOverlay \
     NetworkStackGoogleResMcc460 \
@@ -386,6 +385,10 @@ PRODUCT_PACKAGES += \
 # OZO audio (libozoaidl dependency)
 PRODUCT_PACKAGES += \
     android.media.audio.common.types-V6-ndk.vendor
+
+# Shim: Xiaomi lockImageFromBuffer variant for the MIUI Camera algoup JNI
+PRODUCT_PACKAGES += \
+    libcamera_algoup_shim
 
 # Parts
 PRODUCT_PACKAGES += \

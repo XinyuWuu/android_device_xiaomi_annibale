@@ -3,6 +3,8 @@ android_app_import {
     name: "AnnibaleMiuiCamera",
     apk: "//vendor/xiaomi/annibale:annibale_miuicamera_apk",
     filename: "MiuiCamera.apk",
+    // PRODUCT_NO_CAMERA drops Aperture, which normally overrides the AOSP Camera2 app
+    overrides: ["Aperture", "Camera2"],
     certificate: "platform",
     privileged: true,
     system_ext_specific: true,

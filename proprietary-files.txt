@@ -4088,9 +4088,20 @@ vendor/lib64/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so
 # Xiaomi MAC address
 vendor/bin/nv_mac
 vendor/lib64/libxiaomi_qmi.so
-# HyperOS Camera (OS3.0.307.0.WPKCNXM; pinned input checked by camera/patch_camera.py)
-product/priv-app/MiuiCamera/MiuiCamera.apk;EXTRACT_ONLY;FILEGROUP=annibale_miuicamera_apk
-system_ext/lib64/libcamera_algoup_jni.xiaomi.so
+# HyperOS Camera 6.7.000480.0 (CN OS4.0.6.0.XPKCNXM), adapted by camera/patch_camera67.py; JNI from the same release
+product/priv-app/MiuiCamera/MiuiCamera.apk;EXTRACT_ONLY;FILEGROUP=annibale_miuicamera_apk|72351b8183649e8f4e23125118aac8d3e33a2b44|4379c47ffc30a1e68644710f26ed8e0552f86c5e
+system_ext/lib64/libcamera_algoup_jni.xiaomi.so|5e9dc8eb6cd38364d0771f36b69acc483182550f|50f52502d8d560f15a80f7ed3caedcf51eedbdcf
+
+# MiSys camera data handoff (stock CN OS4.0.6.0.XPKCNXM)
+vendor/etc/vintf/manifest/manifest_blackbox.xml
+vendor/bin/hypsys_vendor
+vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
+vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc
+vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 
 # Payment - WeChat Soter bridge (com.tencent.soter.soterserver, from OS4.0.5.0.XPKCNXM; re-signed with platform -> platform_app = vendor_hal_soter_client)
 product/app/SoterService/SoterService.apk|4c292383f9ac33fab9d0f4fe3e9b29896dd31c12
@@ -4098,18 +4109,18 @@ product/app/SoterService/SoterService.apk|4c292383f9ac33fab9d0f4fe3e9b29896dd31c
 # OS4 additions (trial, resolved from build errors)
 vendor/lib64/vendor.xiaomi.hardware.videoservice-V11-ndk.so
 odm/lib64/libdynamicelvss.so
-odm/lib64/libpendant_wrapper.so;DISABLE_CHECKELF
 
-# MiSys camera data handoff (stock annibale OS3.0.307.0.WPKCNXM)
-vendor/etc/vintf/manifest/manifest_blackbox.xml|eb1e4423585e84c35d6993469a5323e327d4e6d9
-vendor/bin/hypsys_vendor|90ab9bd12af17e80b871f6e6ec5422fff0b134dc
-vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service|7298e7a3de3203022701abf01b3a3f38b6a7e02d
-vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml|09c4f57f5723fa4340b8d27d49c2cac77514dc0d
-vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml|0134ce5dec96a4d1cd4f722f44ffd267129e843f
-vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc|c14195922f1dda68a9e673b1eac1d2948eac2653
-vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so|641d1b765b6d8c2103d53a705bc7dbed2a1ed269
-vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|393176f11ad0458d589a8bf7c45c6767455ce386
-vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so|c29bd353cb9e786831530c3de0b3bf0f83d1a5da
+# Camera: new in HyperOS 4 (watermarkV2 plugin + deps, fonts, ImmuneSystem config)
+odm/lib64/camera/plugins/com.xiaomi.plugin.watermarkV2.so
+odm/lib64/libpendant_wrapper.so;DISABLE_CHECKELF
+odm/lib64/libcom.xiaomi.ionutils.so
+odm/etc/camera/xiaomi/watermark/MiSansVF.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_bold.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_medium.ttf
+odm/etc/camera/xiaomi/watermark/oxanium_regular.ttf
+odm/etc/camera/immunesystem_hook_case.json
+odm/etc/camera/protection_config.json
+
 # Audio - OZO noise/wind suppression for recording (from stock CN OS4.0.6)
 vendor/bin/hw/vendor.ozoaudio.notify@1.0-service
 vendor/etc/init/ozonotify-1.0-service.rc

@@ -8,4 +8,8 @@ PRODUCT_PACKAGES += \
     init.annibale.misys.rc
 # The APK guards these stock optimization APIs; their MIUI services are not present.
 PRODUCT_MISSING_USES_LIBRARIES += miui-cameraopt
+# Expose all physical cameras to the camera app; Google Lens integration
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.vendor.camera.privapp.list=com.android.camera \
+    ro.com.google.lens.oem_camera_package=com.android.camera
 endif

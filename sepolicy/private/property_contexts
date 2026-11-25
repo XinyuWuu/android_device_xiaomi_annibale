@@ -1,3 +1,5 @@
+ro.miui.region u:object_r:build_prop:s0 exact string
+ro.miui.build.region u:object_r:build_prop:s0 exact string
 
 # Camera apps allowed to see system-only (auxiliary) cameras (frameworks/av patch)
 ro.camera.system_camera_allowlist    u:object_r:camera_config_prop:s0 exact string

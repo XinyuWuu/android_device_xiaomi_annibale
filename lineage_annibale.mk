@@ -13,8 +13,8 @@ $(call inherit-product, device/xiaomi/annibale/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Inherit from the MiuiCamera setup
-$(call inherit-product-if-exists, device/xiaomi/annibale-miuicamera/device.mk)
+# Stock HyperOS Camera is bundled by miui-camera.mk (device.mk); do not inherit Lineage Aperture.
+PRODUCT_NO_CAMERA := true
 
 # Lineage stuff
 TARGET_EXCLUDES_AUDIOFX := true

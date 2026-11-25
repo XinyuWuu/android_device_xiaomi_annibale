@@ -37,3 +37,7 @@ on post-fs-data
 # Same as HyperOS (miui-services via micharge): mark a normal power-off for the charger firmware
 on shutdown
     write /sys/class/xm_power/charger/charger_partition/charger_partition_poweroffmode 1
+
+# Same as stock HyperOS (init.miui.cameraopt.rc): give camera daemons more CPU weight under contention
+on late-init
+    write /dev/cpuctl/camera-daemon/cpu.shares 4096

@@ -23,8 +23,9 @@ import sys
 
 
 def patch_miui_camera(ctx, file, file_path, *args, **kwargs):
+    # HyperOS Camera 6.7 (CN OS4.0.6.0): camera/patch_camera67.py checks the stock hash and reproduces the pinned output
     subprocess.run([sys.executable,
-        str(Path(ctx.module_dir) / 'camera/patch_camera.py'), file_path, file_path], check=True)
+        str(Path(ctx.module_dir) / 'camera/patch_camera67.py'), file_path, file_path], check=True)
 
 
 namespace_imports = [
@@ -60,6 +61,9 @@ blob_fixups: blob_fixups_user_type = {
             'android.hardware.sensors-V3-ndk.so'
         ),
     'product/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup().call(patch_miui_camera),
+    'system_ext/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
+        .patchelf_version('0_17_2')
+        .add_needed('libcamera_algoup_shim.so'),
     'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl': blob_fixup()
         .replace_needed(
             'android.hardware.graphics.common-V5-ndk.so',
@@ -420,6 +424,15 @@ blob_fixups[(
     'vendor/lib64/libsamplefilterplugin.so',
     'vendor/lib64/libstreamprocessor.so',
     'vendor/lib64/libvideotxr.so',
+    # Qualcomm filter plugins dlopen()ed by the same service (TargetSpec codec plugins): keep them on the
+    # isolated copy too, otherwise one process loads two libcodec2_vndk copies.
+    'vendor/lib64/libdolbydecoderprocessor.so',
+    'vendor/lib64/libqc2vppfilter.so',
+    'vendor/lib64/libqcodec2_dolbydecoderfilter.so',
+    'vendor/lib64/libqcodec2_psfilter.so',
+    'vendor/lib64/libqcodec2_rffilter.so',
+    'vendor/lib64/libqcodec2_srfilter.so',
+    'vendor/lib64/libqcodec2_videofrcfilter.so',
 )] = blob_fixup() \
     .replace_needed('libcodec2_aidl.so', 'libcodec2_aidl_annibale.so') \
     .replace_needed('libcodec2_hidl_plugin.so', 'libcodec2_hidl_plugin_annibale.so') \

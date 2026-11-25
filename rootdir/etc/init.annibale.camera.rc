@@ -18,13 +18,18 @@ service cameraserver /system/bin/cameraserver
 on property:sys.boot_completed=1
     start cameraserver
 
-# Market name per hardware region, as on stock (CN has no mod_device). Here on system_ext:
-# vendor_init may not set build_prop.
+# HyperOS region for the camera HAL (beauty_config_cn/gl.json) and MiuiCamera; stock sets it in cust.prop
+on early-init
+    setprop ro.miui.region ${ro.boot.hwc}
+
 on early-init && property:ro.boot.hwc=CN
+    setprop ro.miui.build.region cn
+    # Market name as on stock CN (no mod_device there)
     setprop ro.product.marketname "REDMI K90"
     setprop ro.product.odm.marketname "REDMI K90"
 
 on early-init && property:ro.boot.hwc=GLOBAL
+    setprop ro.miui.build.region global
     setprop ro.product.marketname "POCO F8 Pro"
     setprop ro.product.odm.marketname "POCO F8 Pro"
     setprop ro.product.mod_device annibale_global

@@ -31,3 +31,11 @@ binder_call(hal_hypsys_vendor, hal_misyscore_default)
 
 # Camera passes shared-memory file descriptors for watermark assets.
 allow hal_hypsys_vendor platform_app_36:fd use;
+
+# HardWareInfo reads the front camera fuse ID, ChargerLogger waits for boot
+# completion; both retry in a loop when denied.
+get_prop(hal_hypsys_vendor, vendor_camera_sensor_prop)
+get_prop(hal_hypsys_vendor, boot_status_prop)
+
+# MIUI camera hands watermark files to misys in app ashmem
+allow hal_hypsys_vendor appdomain_tmpfs:file { read getattr map };

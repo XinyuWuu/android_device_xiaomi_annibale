@@ -11,6 +11,7 @@ import os
 import zipfile
 from pathlib import Path
 
+PATCHED_SHA256 = 'bcf10fc9c40187e52d57e897c3246ca6073deb2a921e83f829848f034d5b523c'
 STOCK_SHA256 = '852de06604764d15b591e9c31863370f903545e14765d549eba4b6a953bf6b6f'
 
 def add_library(data):
@@ -120,7 +121,12 @@ def add_icon_overlay(data):
     return bytes(output)
 
 def patch(source, output, repo):
-    if hashlib.sha256(source.read_bytes()).hexdigest() != STOCK_SHA256:
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if digest == PATCHED_SHA256:  # already processed (e.g. pinned patched APK): keep as is
+        if source != output:
+            output.write_bytes(source.read_bytes())
+        return
+    if digest != STOCK_SHA256:
         raise ValueError('Unknown MiuiCamera APK: review patches before accepting another version')
     tool = repo / 'prebuilts/extract-tools/common/apktool/apktool.jar'
     with tempfile.TemporaryDirectory(prefix='annibale-camera-') as temp:

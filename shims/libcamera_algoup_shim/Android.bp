@@ -1,0 +1,15 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libcamera_algoup_shim",
+    srcs: ["shim.cpp"],
+    shared_libs: [
+        "libgui",
+        "libmedia_jni_utils",
+        "libui",
+        "libutils",
+    ],
+    system_ext_specific: true,
+}
