@@ -258,7 +258,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed(
             'android.media.audio.common.types-V4-cpp.so',
-            'android.media.audio.common.types-V5-cpp.so'
+            'android.media.audio.common.types-V6-cpp.so'
         ),
 
     (
