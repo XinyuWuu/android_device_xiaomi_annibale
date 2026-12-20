@@ -3,7 +3,7 @@
 TARGET_INCLUDE_ANNIBALE_MIUI_CAMERA ?= true
 ifeq ($(TARGET_INCLUDE_ANNIBALE_MIUI_CAMERA),true)
 PRODUCT_PACKAGES += \
-    AnnibaleMiuiCamera \
+    MiuiCamera \
     AnnibaleMiuiCameraIcon \
     init.annibale.misys.rc
 # The APK guards these stock optimization APIs; their MIUI services are not present.
