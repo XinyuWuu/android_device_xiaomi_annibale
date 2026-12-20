@@ -353,6 +353,21 @@ blob_fixups: blob_fixups_user_type = {
         ),
 
     (
+        'odm/lib64/libbarrage.so',
+        'vendor/bin/displayfeature',
+    ): blob_fixup()
+        .replace_needed(
+            'libtflite.so',
+            'libtflite_vendor.so',
+        ),
+
+    'vendor/lib64/libtflite_vendor.so': blob_fixup()
+        .replace_needed(
+            'libruy.so',
+            'libruy_vendor.so',
+        ),
+
+    (
         'vendor/lib64/libqcodec2_core.so',
         'vendor/lib64/libui-xiaomi.so',
     ): blob_fixup()

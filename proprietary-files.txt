@@ -2601,6 +2601,8 @@ vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
 vendor/lib64/libdisplayfeature.so
 vendor/lib64/libdisplayfeatureservice.so
 vendor/lib64/libqdMetaData.so
+vendor/lib64/libruy.so:vendor/lib64/libruy_vendor.so;FIX_SONAME
+vendor/lib64/libtflite.so:vendor/lib64/libtflite_vendor.so;FIX_SONAME
 
 # Displayfeature (Configs)
 odm/etc/disp0/mdss_dsi_p11_42_02_0b_dsc_cmd/clstc/ClstcLut0.txt
