@@ -1,6 +1,6 @@
 # Android 17: MiuiCamera targets SDK 36 and runs as platform_app_36, which vendor rules for platform_app
 # do not cover. Same vendor access as stock grants platform_app.
-allow platform_app_36 adsprpcd_file:dir { getattr search };
+allow platform_app_36 adsprpcd_file:dir r_dir_perms;
 allow platform_app_36 hal_aidlbgservice_service:service_manager { find };
 allow platform_app_36 hal_camera_default:binder { call transfer };
 allow platform_app_36 hal_camera_default:fd { use };
