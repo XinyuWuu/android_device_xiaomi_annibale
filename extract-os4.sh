@@ -15,7 +15,7 @@ set -euo pipefail
 [ $# -eq 1 ] || { sed -n '6,11p' "$0"; exit 1; }
 CN=$(readlink -f "$1")
 HERE=$(dirname "$(readlink -f "$0")")
-for t in unlz4 unzip cpio java; do command -v $t >/dev/null || { echo "missing host tool: $t"; exit 1; }; done
+for t in unlz4 fsck.erofs unzip cpio java; do command -v $t >/dev/null || { echo "missing host tool: $t"; exit 1; }; done
 KERNEL=$HERE/../annibale-kernel
 
 check() {  # file sha256
