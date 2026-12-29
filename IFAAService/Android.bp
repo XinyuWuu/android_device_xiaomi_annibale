@@ -1,6 +1,6 @@
 //
 // Copyright (C) 2022-2024 The LineageOS Project
-// Copy of hardware/xiaomi/packages/IFAAService with AIDL mlipay HAL support, so hardware/xiaomi stays unchanged
+// Copy of hardware/xiaomi/packages/IFAAService with support for the AIDL mlipay HAL
 //
 // SPDX-License-Identifier: Apache-2.0
 //

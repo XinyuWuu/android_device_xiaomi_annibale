@@ -286,6 +286,6 @@ esac
 
 setprop vendor.post_boot.parsed 1
 
-# annibale (ours): stock init.qti.kernel.sh sets page-cluster 0 for this device, but it ends up at the kernel
-# default 3 on our build; zram swap-in readahead is wasted work -> set it again at the end of post_boot.
+# Not in the stock script: init.qti.kernel.sh sets page-cluster 0 for this device, but without HyperOS it ends up at
+# the kernel default 3. Readahead for zram swap-in is wasted work, so set it again at the end of post_boot.
 echo 0 > /proc/sys/vm/page-cluster

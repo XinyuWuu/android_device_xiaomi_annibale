@@ -4108,7 +4108,7 @@ vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 # Payment - WeChat Soter bridge (com.tencent.soter.soterserver, from OS4.0.5.0.XPKCNXM; re-signed with platform -> platform_app = vendor_hal_soter_client)
 product/app/SoterService/SoterService.apk|4c292383f9ac33fab9d0f4fe3e9b29896dd31c12
 
-# OS4 additions (trial, resolved from build errors)
+# Libraries that other OS4 blobs link against
 vendor/lib64/vendor.xiaomi.hardware.videoservice-V11-ndk.so
 odm/lib64/libdynamicelvss.so
 

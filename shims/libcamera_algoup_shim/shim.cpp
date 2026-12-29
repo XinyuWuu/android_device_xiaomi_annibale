@@ -3,8 +3,7 @@
  *
  * HyperOS 4 MIUI Camera JNI (libcamera_algoup_jni.xiaomi.so) calls a Xiaomi variant of
  * android::lockImageFromBuffer with a trailing bool. Provide it here and forward to the AOSP function
- * exported by libmedia_jni_utils, so frameworks/base needs no patch. The flag is ignored (as before in
- * the frameworks/base patch 49d63e9).
+ * exported by libmedia_jni_utils, so frameworks/base needs no patch. The flag is ignored.
  */
 #include <gui/CpuConsumer.h>
 #include <ui/GraphicBuffer.h>

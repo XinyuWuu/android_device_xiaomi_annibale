@@ -1,8 +1,6 @@
 # CNE
 persist.vendor.cne.feature=1
 
-# Device
-
 # HWUI
 debug.hwui.skia_atrace_enabled=false
 
